@@ -1,0 +1,59 @@
+# =========================
+# Tender Saar - Full Project
+# =========================
+
+# -------------------------
+# Frontend - Next.js
+# -------------------------
+tender-saar/node_modules/
+tender-saar/.next/
+tender-saar/out/
+tender-saar/build/
+tender-saar/.vercel/
+tender-saar/.pnpm-store/
+
+# Frontend environment/secrets
+tender-saar/.env
+tender-saar/.env.*
+!tender-saar/.env.example
+
+# Frontend debug/generated files
+tender-saar/npm-debug.log*
+tender-saar/yarn-debug.log*
+tender-saar/yarn-error.log*
+tender-saar/.pnpm-debug.log*
+tender-saar/*.tsbuildinfo
+tender-saar/tmp/
+tender-saar/output/
+tender-saar/*.zip
+
+# -------------------------
+# Backend - Python/FastAPI
+# -------------------------
+tender-alert-backend/venv/
+tender-alert-backend/.venv/
+tender-alert-backend/__pycache__/
+tender-alert-backend/**/__pycache__/
+tender-alert-backend/*.pyc
+tender-alert-backend/**/*.pyc
+
+# Backend environment/secrets
+tender-alert-backend/.env
+tender-alert-backend/.env.*
+!tender-alert-backend/.env.example
+
+# Python tooling
+tender-alert-backend/.pytest_cache/
+tender-alert-backend/.mypy_cache/
+
+# -------------------------
+# OS / IDE
+# -------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+
+# Backend archives/backups
+tender-alert-backend/*.zip

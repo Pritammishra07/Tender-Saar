@@ -1,15 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, Stamp, ExternalLink, Calendar, Building2, Loader2, FileSearch, FileDown, Globe2} from "lucide-react";
+import { Search, Stamp, ExternalLink, Building2, Loader2, FileSearch, FileDown, Globe2} from "lucide-react";
 import { procurementPortals } from "@/data/portals";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
 type KeyPoints = {
+  published_date?: string | null;
   bid_end_date?: string | null;
   estimated_value_or_emd?: string | null;
+  budget?: string | null;
   minimum_turnover_required?: string | null;
   experience_required?: string | null;
   documents_required?: string[] | null;
@@ -28,8 +30,23 @@ type Tender = {
   source_site?: string | null;
   portal_url?: string | null;
   document_id?: string | null;
+  document_token?: string | null;
+  detail_token?: string | null;
+  document_url?: string | null;
   key_points?: KeyPoints | null;
+  value?: string | number | null;
+  metadataHydrated?: boolean;
 };
+
+function cardDetails(tender: Tender) {
+  const keyPoints = tender.key_points ?? {};
+  const bidEnd = keyPoints.bid_end_date || tender.deadline || null;
+  const bidStart = keyPoints.published_date || null;
+  const budget = keyPoints.budget || (tender.value != null ? String(tender.value) : null);
+  const emdOrValue = keyPoints.estimated_value_or_emd || null;
+
+  return { keyPoints, bidEnd, bidStart, budget, emdOrValue };
+}
 
 function deadlineTimestamp(value?: string | null) {
   if (!value) return null;
@@ -82,13 +99,69 @@ export default function SearchPage() {
   const [eprocCaptchaImage, setEprocCaptchaImage] = useState<string | null>(null);
   const [eprocCaptcha, setEprocCaptcha] = useState("");
   const [verifyingCaptcha, setVerifyingCaptcha] = useState(false);
+  const [irepsMobile, setIrepsMobile] = useState("");
+  const [irepsSessionId, setIrepsSessionId] = useState<string | null>(null);
+  const [irepsCaptchaImage, setIrepsCaptchaImage] = useState<string | null>(null);
+  const [irepsCaptcha, setIrepsCaptcha] = useState("");
+  const [irepsOtpSent, setIrepsOtpSent] = useState(false);
+  const [irepsExistingOtpMode, setIrepsExistingOtpMode] = useState(false);
+  const [irepsOtp, setIrepsOtp] = useState("");
+  const [requestingIrepsOtp, setRequestingIrepsOtp] = useState(false);
+  const [verifyingIrepsOtp, setVerifyingIrepsOtp] = useState(false);
+  const [showIrepsOtp, setShowIrepsOtp] = useState(false);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [resultSource, setResultSource] = useState<string | null>(null);
+  const [searchTimestamp, setSearchTimestamp] = useState(0);
+  const [summaryDownloading, setSummaryDownloading] = useState<string | null>(null);
+
+  // NIC result pages do not include budget/EMD. Hydrate one card at a time in
+  // the background so search results appear immediately and progressively gain
+  // their full official metadata without blocking the initial response.
+  useEffect(() => {
+    const pending = tenders.find(
+      (tender) => tender.detail_token && !tender.metadataHydrated,
+    );
+    if (!pending?.detail_token) return;
+    let cancelled = false;
+
+    void fetch(
+      `${API_BASE}/eprocurement/tender/${encodeURIComponent(pending.detail_token)}/metadata`,
+    )
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Tender metadata unavailable");
+        return response.json();
+      })
+      .then((metadata: Tender) => {
+        if (cancelled) return;
+        setTenders((current) =>
+          current.map((tender) =>
+            tender.detail_token === pending.detail_token
+              ? { ...tender, ...metadata, source_url: tender.source_url, metadataHydrated: true }
+              : tender,
+          ),
+        );
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setTenders((current) =>
+          current.map((tender) =>
+            tender.detail_token === pending.detail_token
+              ? { ...tender, metadataHydrated: true }
+              : tender,
+          ),
+        );
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [tenders]);
 
   // const minimumHours = Number(minimumBidTime);
   const preparedTenders = useMemo(() => {
-    const now = Date.now();
+    const now = searchTimestamp;
     return tenders.map((tender) => {
       const deadline = deadlineTimestamp(tender.deadline ?? tender.key_points?.bid_end_date);
       const deadlineGroup = deadline === null ? 2 : deadline > now ? 0 : 1;
@@ -100,7 +173,7 @@ export default function SearchPage() {
         budget: tenderBudget(tender),
       };
     });
-  }, [tenders]);
+  }, [tenders, searchTimestamp]);
 
   const filteredTenderData = useMemo(
   () =>
@@ -131,8 +204,15 @@ const filteredTenders = useMemo(
     setError(null);
     setSearched(true);
     setCurrentPage(page);
+    setSearchTimestamp(Date.now());
 
     const selectedPortal = procurementPortals.find((item) => item.name === portal);
+    if (selectedPortal?.mode === "otp") {
+      setTenders([]);
+      setShowIrepsOtp(true);
+      setLoading(false);
+      return;
+    }
     if (selectedPortal?.mode === "captcha") {
       try {
         const response = await fetch(`${API_BASE}/eprocurement/captcha`, {
@@ -144,6 +224,7 @@ const filteredTenders = useMemo(
         const data = await response.json();
         setEprocSessionId(data.session_id);
         setEprocCaptchaImage(data.captcha_image);
+        setEprocCaptcha("");
         setTenders([]);
       } catch {
         setError("Could not load the eProcurement CAPTCHA. Please try again.");
@@ -170,15 +251,107 @@ const filteredTenders = useMemo(
       if (!res.ok) throw new Error(`Server responded ${res.status}`);
       const data = await res.json();
       setTenders(data.tenders || []);
+      setResultSource(data.source || null);
       setTotalAvailable(typeof data.total_available === "number" ? data.total_available : null);
       setHasMore(Boolean(data.has_more));
-    } catch (err) {
+    } catch {
       setError("Couldn't reach the tender server. Make sure the backend is running.");
       setTenders([]);
+      setResultSource(null);
       setTotalAvailable(null);
       setHasMore(false);
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function requestIrepsOtp(event: React.FormEvent) {
+    event.preventDefault();
+    setRequestingIrepsOtp(true);
+    setError(null);
+    try {
+      const response = await fetch(`${API_BASE}/ireps/otp/request`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ keyword: keyword.trim(), mobile: irepsMobile.trim() }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Could not request IREPS OTP");
+      setIrepsSessionId(data.session_id);
+      setIrepsCaptchaImage(data.captcha_image);
+      setIrepsCaptcha("");
+      setIrepsOtpSent(false);
+      setIrepsExistingOtpMode(false);
+      setIrepsOtp("");
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Could not request IREPS OTP");
+    } finally {
+      setRequestingIrepsOtp(false);
+    }
+  }
+
+  async function sendIrepsOtp(event: React.FormEvent) {
+    event.preventDefault();
+    if (!irepsSessionId || !irepsCaptcha.trim()) return;
+    setRequestingIrepsOtp(true);
+    setError(null);
+    try {
+      const response = await fetch(`${API_BASE}/ireps/otp/send`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: irepsSessionId, captcha: irepsCaptcha.trim() }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "IREPS did not send the OTP");
+      setIrepsOtpSent(true);
+      if (data.status === "existing_daily_otp_required") {
+        setIrepsExistingOtpMode(true);
+        setIrepsCaptchaImage(data.captcha_image || null);
+        setIrepsCaptcha("");
+        setError(null);
+      } else {
+        setIrepsExistingOtpMode(false);
+      }
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "IREPS did not send the OTP");
+    } finally {
+      setRequestingIrepsOtp(false);
+    }
+  }
+
+  async function verifyIrepsOtp(event: React.FormEvent) {
+    event.preventDefault();
+    if (!irepsSessionId) return;
+    setVerifyingIrepsOtp(true);
+    setError(null);
+    try {
+      const response = await fetch(`${API_BASE}/ireps/otp/verify`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          session_id: irepsSessionId,
+          otp: irepsOtp.trim(),
+          captcha: irepsCaptcha.trim(),
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "IREPS verification failed");
+      setTenders(data.tenders || []);
+      setResultSource(data.source || null);
+      setTotalAvailable(typeof data.count === "number" ? data.count : null);
+      setShowIrepsOtp(false);
+      setIrepsSessionId(null);
+      setIrepsOtp("");
+    } catch (verifyError) {
+      setError(verifyError instanceof Error ? verifyError.message : "IREPS verification failed");
+      // The backend closes an IREPS guest session after every OTP submission.
+      // Reset the client flow so a retry creates a genuinely new CAPTCHA/session
+      // instead of resubmitting the same expired session and retained OTP.
+      setIrepsSessionId(null);
+      setIrepsCaptchaImage(null);
+      setIrepsCaptcha("");
+      setIrepsOtpSent(false);
+      setIrepsExistingOtpMode(false);
+      setIrepsOtp("");
+    } finally {
+      setVerifyingIrepsOtp(false);
     }
   }
 
@@ -205,6 +378,53 @@ const filteredTenders = useMemo(
       setError(verificationError instanceof Error ? verificationError.message : "Verification failed. Please request a new CAPTCHA.");
     } finally {
       setVerifyingCaptcha(false);
+    }
+  }
+
+  async function downloadLiveSummary(tender: Tender) {
+    const key = tender.source_url || tender.title;
+    setSummaryDownloading(key);
+    setError(null);
+    try {
+      const response = await fetch(`${API_BASE}/tenders/live/summary.pdf`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(tender),
+      });
+      if (!response.ok) {
+        const failure = await response.json().catch(() => null);
+        throw new Error(failure?.detail || "PDF summary generation failed");
+      }
+      const objectUrl = URL.createObjectURL(await response.blob());
+      const anchor = document.createElement("a");
+      anchor.href = objectUrl;
+      anchor.download = "tender-summary.pdf";
+      anchor.click();
+      URL.revokeObjectURL(objectUrl);
+    } catch (summaryError) {
+      setError(summaryError instanceof Error ? summaryError.message : "PDF summary generation failed");
+    } finally {
+      setSummaryDownloading(null);
+    }
+  }
+
+  async function downloadSummaryUrl(url: string, tender: Tender) {
+    const key = tender.source_url || tender.title;
+    setSummaryDownloading(key);
+    setError(null);
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("PDF summary generation failed");
+      const objectUrl = URL.createObjectURL(await response.blob());
+      const anchor = document.createElement("a");
+      anchor.href = objectUrl;
+      anchor.download = "tender-summary.pdf";
+      anchor.click();
+      URL.revokeObjectURL(objectUrl);
+    } catch (summaryError) {
+      setError(summaryError instanceof Error ? summaryError.message : "PDF summary generation failed");
+    } finally {
+      setSummaryDownloading(null);
     }
   }
 
@@ -299,9 +519,46 @@ const filteredTenders = useMemo(
             <p className="text-sm font-semibold text-[#F0D9A0]">Verify eProcurement CAPTCHA</p>
             <p className="mt-1 text-xs text-slate-400">Enter the code shown by the official eProcurement portal. This session expires in 5 minutes.</p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+              {/* CAPTCHA is a session-bound data URL and cannot use Next's remote image optimizer. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={eprocCaptchaImage} alt="Official eProcurement CAPTCHA" className="h-12 w-auto rounded border border-white/10 bg-white" />
               <input value={eprocCaptcha} onChange={(event) => setEprocCaptcha(event.target.value)} placeholder="Enter CAPTCHA" className="flex-1 rounded-xl bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none" />
-              <button type="submit" disabled={verifyingCaptcha || !eprocCaptcha.trim()} className="rounded-xl bg-[#D9A94E] px-5 py-3 text-sm font-semibold text-[#0A1522] disabled:opacity-50">{verifyingCaptcha ? "Verifying…" : "Show contracts"}</button>
+              <button type="submit" disabled={verifyingCaptcha || !eprocCaptcha.trim()} className="rounded-xl bg-[#D9A94E] px-5 py-3 text-sm font-semibold text-[#0A1522] disabled:opacity-50">{verifyingCaptcha ? "Fetching all pages…" : "Show contracts"}</button>
+            </div>
+            <button type="button" onClick={() => void handleSearch(undefined, 1)} disabled={loading || verifyingCaptcha} className="mt-3 text-xs font-medium text-[#5FBFB3] hover:text-[#86d9cf] disabled:opacity-50">
+              {loading ? "Loading new CAPTCHA…" : "Can’t read it? Get a new CAPTCHA"}
+            </button>
+          </form>
+        )}
+
+        {showIrepsOtp && (
+          <form onSubmit={!irepsSessionId ? requestIrepsOtp : !irepsOtpSent ? sendIrepsOtp : verifyIrepsOtp} className="mx-auto mt-5 max-w-xl rounded-2xl border border-[#D9A94E]/30 bg-[#D9A94E]/[0.06] p-5 text-left">
+            <p className="text-sm font-semibold text-[#F0D9A0]">Verify Indian Railways IREPS guest search</p>
+            <p className="mt-1 text-xs text-slate-400">IREPS now requires a mobile OTP for its public tender search. Tender Saar keeps the same official session for verification.</p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              {!irepsSessionId ? (
+                <input value={irepsMobile} onChange={(event) => setIrepsMobile(event.target.value.replace(/\D/g, "").slice(0, 10))} inputMode="numeric" placeholder="10-digit mobile number" className="flex-1 rounded-xl bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none" />
+              ) : !irepsOtpSent ? (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={irepsCaptchaImage || ""} alt="Official IREPS CAPTCHA" className="h-12 w-auto rounded border border-white/10 bg-white" />
+                  <input value={irepsCaptcha} onChange={(event) => setIrepsCaptcha(event.target.value)} placeholder="Enter IREPS CAPTCHA" className="flex-1 rounded-xl bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none" />
+                </>
+              ) : (
+                <>
+                  {irepsExistingOtpMode && (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={irepsCaptchaImage || ""} alt="Fresh official IREPS CAPTCHA" className="h-12 w-auto rounded border border-white/10 bg-white" />
+                      <input value={irepsCaptcha} onChange={(event) => setIrepsCaptcha(event.target.value)} placeholder="Fresh CAPTCHA" className="min-w-0 flex-1 rounded-xl bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none" />
+                    </>
+                  )}
+                  <input value={irepsOtp} onChange={(event) => setIrepsOtp(event.target.value.replace(/\D/g, "").slice(0, 8))} inputMode="numeric" placeholder="Today's IREPS OTP" className="min-w-0 flex-1 rounded-xl bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none" />
+                </>
+              )}
+              <button type="submit" disabled={requestingIrepsOtp || verifyingIrepsOtp || (!irepsSessionId ? irepsMobile.length !== 10 : !irepsOtpSent ? !irepsCaptcha.trim() : !irepsOtp || (irepsExistingOtpMode && !irepsCaptcha.trim()))} className="rounded-xl bg-[#D9A94E] px-5 py-3 text-sm font-semibold text-[#0A1522] disabled:opacity-50">
+                {requestingIrepsOtp ? "Requesting…" : verifyingIrepsOtp ? "Verifying…" : !irepsSessionId ? "Continue" : !irepsOtpSent ? "Send OTP" : "Search tenders"}
+              </button>
             </div>
           </form>
         )}
@@ -312,6 +569,12 @@ const filteredTenders = useMemo(
         {error && (
           <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
             {error}
+          </div>
+        )}
+
+        {resultSource === "database_fallback" && (
+          <div className="mb-5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
+            The selected live portal could not be refreshed. These are clearly marked recent stored results, not a successful live search.
           </div>
         )}
 
@@ -331,7 +594,18 @@ const filteredTenders = useMemo(
        
 
         <div className="flex flex-col gap-5">
-          {filteredTenders.map((t, i) => (
+          {filteredTenders.map((t, i) => {
+            const details = cardDetails(t);
+            const hasDetails = Boolean(
+              details.bidEnd ||
+              details.bidStart ||
+              details.budget ||
+              details.emdOrValue ||
+              details.keyPoints.minimum_turnover_required ||
+              details.keyPoints.experience_required,
+            );
+
+            return (
             <article
               key={t.id || i}
               className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-[0_1px_0_rgba(255,255,255,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9A94E]/40 hover:bg-white/[0.05] hover:shadow-[0_8px_30px_rgba(217,169,78,0.08)]"
@@ -356,11 +630,6 @@ const filteredTenders = useMemo(
                     <Building2 className="h-3.5 w-3.5 text-slate-500" /> {t.department}
                   </span>
                 )}
-                {t.deadline && (
-                  <span className="flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-slate-500" /> {t.deadline}
-                  </span>
-                )}
                 {t.location && <span className="text-slate-500">{t.location}</span>}
               </div>
 
@@ -368,19 +637,25 @@ const filteredTenders = useMemo(
                 <p className="mt-3.5 text-sm leading-relaxed text-slate-300">{t.description}</p>
               )}
 
-              {t.key_points && (
+              {hasDetails && (
                 <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-2.5 rounded-xl border border-[#D9A94E]/10 bg-[#D9A94E]/[0.04] p-4 text-xs text-slate-300 sm:grid-cols-2">
-                  {t.key_points.bid_end_date && (
-                    <p><span className="font-medium text-[#D9A94E]">Bid End:</span> {t.key_points.bid_end_date}</p>
+                  {details.bidEnd && (
+                    <p><span className="font-medium text-[#D9A94E]">Bid End:</span> {details.bidEnd}</p>
                   )}
-                  {t.key_points.estimated_value_or_emd && (
-                    <p><span className="font-medium text-[#D9A94E]">Value/EMD:</span> {t.key_points.estimated_value_or_emd}</p>
+                  {details.bidStart && (
+                    <p><span className="font-medium text-[#D9A94E]">Bid Start:</span> {details.bidStart}</p>
                   )}
-                  {t.key_points.minimum_turnover_required && (
-                    <p><span className="font-medium text-[#D9A94E]">Turnover Req:</span> {t.key_points.minimum_turnover_required}</p>
+                  {details.budget && (
+                    <p><span className="font-medium text-[#D9A94E]">Project Budget:</span> {details.budget}</p>
                   )}
-                  {t.key_points.experience_required && (
-                    <p><span className="font-medium text-[#D9A94E]">Experience:</span> {t.key_points.experience_required}</p>
+                  {details.emdOrValue && (
+                    <p><span className="font-medium text-[#D9A94E]">EMD / Value:</span> {details.emdOrValue}</p>
+                  )}
+                  {details.keyPoints.minimum_turnover_required && (
+                    <p><span className="font-medium text-[#D9A94E]">Turnover Req:</span> {details.keyPoints.minimum_turnover_required}</p>
+                  )}
+                  {details.keyPoints.experience_required && (
+                    <p><span className="font-medium text-[#D9A94E]">Experience:</span> {details.keyPoints.experience_required}</p>
                   )}
                 </div>
               )}
@@ -398,9 +673,13 @@ const filteredTenders = useMemo(
                       View Portal <Globe2 className="h-3.5 w-3.5" />
                     </a>
                   )}
-                  {t.source_url && (
+                  {(t.source_url || t.detail_token) && (
                     <a
-                      href={t.source_url}
+                      href={
+                        t.source_site === "Defence eProcurement" && t.detail_token
+                          ? `${API_BASE}/eprocurement/tender/${encodeURIComponent(t.detail_token)}`
+                          : t.source_url || undefined
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-1.5 text-[#D9A94E] transition-all hover:gap-2.5 hover:text-[#E5BC6B]"
@@ -409,24 +688,39 @@ const filteredTenders = useMemo(
                     </a>
                   )}
                   {t.id ? (
-                    <a
-                      href={`${API_BASE}/tenders/${t.id}/summary.pdf`}
+                    <button
+                      type="button"
+                      onClick={() => void downloadSummaryUrl(`${API_BASE}/tenders/${t.id}/summary.pdf`, t)}
+                      disabled={summaryDownloading === (t.source_url || t.title)}
                       className="flex items-center gap-1.5 text-[#5FBFB3] transition-colors hover:text-[#86d9cf]"
                     >
-                      PDF Summary <FileDown className="h-3.5 w-3.5" />
-                    </a>
+                      {summaryDownloading === (t.source_url || t.title) ? "Preparing PDF…" : "PDF Summary"} <FileDown className="h-3.5 w-3.5" />
+                    </button>
                   ) : t.document_id ? (
-                    <a
-                      href={`${API_BASE}/tenders/gem/${t.document_id}/summary.pdf?${new URLSearchParams({ title: t.title }).toString()}`}
+                    <button
+                      type="button"
+                      onClick={() => void downloadSummaryUrl(`${API_BASE}/tenders/gem/${t.document_id}/summary.pdf?${new URLSearchParams({ title: t.title }).toString()}`, t)}
+                      disabled={summaryDownloading === (t.source_url || t.title)}
                       className="flex items-center gap-1.5 text-[#5FBFB3] transition-colors hover:text-[#86d9cf]"
                     >
-                      PDF Summary <FileDown className="h-3.5 w-3.5" />
-                    </a>
-                  ) : null}
+                      {summaryDownloading === (t.source_url || t.title) ? "Preparing PDF…" : "PDF Summary"} <FileDown className="h-3.5 w-3.5" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void downloadLiveSummary(t)}
+                      disabled={summaryDownloading === (t.source_url || t.title)}
+                      className="flex items-center gap-1.5 text-[#5FBFB3] transition-colors hover:text-[#86d9cf] disabled:opacity-50"
+                    >
+                      {summaryDownloading === (t.source_url || t.title) ? "Preparing PDF…" : "PDF Summary"}
+                      <FileDown className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
         {portal === "GeM Portal" && searched && !error && (currentPage > 1 || hasMore) && (
           <div className="mt-10 flex items-center justify-center gap-4">

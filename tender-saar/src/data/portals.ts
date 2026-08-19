@@ -1,4 +1,4 @@
-export type PortalMode = "live" | "captcha" | "external";
+export type PortalMode = "live" | "captcha" | "otp" | "external";
 
 export type ProcurementPortal = {
   name: string;
@@ -28,9 +28,9 @@ export const procurementPortals: ProcurementPortal[] = [
   },
   {
     name: "Indian Railways IREPS",
-    url: "https://www.ireps.gov.in/epsn/jsp/index.jsp",
-    mode: "external",
-    description: "Open the official Indian Railways procurement portal.",
+    url: "https://www.ireps.gov.in/",
+    mode: "otp",
+    description: "Live guest search is available after user-entered mobile OTP verification.",
   },
   {
     name: "CPWD eTendering",

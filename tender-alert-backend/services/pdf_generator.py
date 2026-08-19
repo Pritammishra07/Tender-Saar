@@ -4,15 +4,18 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib import colors
 from reportlab.lib.units import mm
 from datetime import datetime
-from decimal import Decimal, InvalidOperation
 from io import BytesIO
 from pathlib import Path
-import re
 from xml.sax.saxutils import escape
 
 
 def _value(value) -> str:
-    return escape(str(value)) if value not in (None, "") else "N/A"
+    if value in (None, ""):
+        return "N/A"
+    normalized = " ".join(str(value).split())
+    if len(normalized) > 1500:
+        normalized = normalized[:1500].rsplit(" ", 1)[0] + "..."
+    return escape(normalized)
 
 
 def _contract_link(url) -> str:
@@ -20,36 +23,6 @@ def _contract_link(url) -> str:
         return "N/A"
     safe_url = escape(str(url))
     return f'<link href="{safe_url}" color="#1D4ED8">{safe_url}</link>'
-
-
-def _format_inr(amount: Decimal) -> str:
-    rounded = str(int(amount.quantize(Decimal("1"))))
-    if len(rounded) <= 3:
-        return f"Rs. {rounded}"
-    tail, head = rounded[-3:], rounded[:-3]
-    groups = []
-    while head:
-        groups.append(head[-2:])
-        head = head[:-2]
-    return f"Rs. {','.join(reversed(groups))},{tail}"
-
-
-def _estimated_budget(emd_text) -> str:
-    """Estimate budget only when the document gives EMD but no budget value."""
-    if not emd_text:
-        return "N/A"
-    match = re.search(
-        r"\bEMD(?:\s+Amount)?\s*(?:is|:)?\s*(?:Rs\.?|INR|₹)?\s*([\d,]+(?:\.\d{1,2})?)",
-        str(emd_text),
-        flags=re.IGNORECASE,
-    )
-    if not match:
-        return "N/A"
-    try:
-        emd_amount = Decimal(match.group(1).replace(",", ""))
-    except InvalidOperation:
-        return "N/A"
-    return f"{_format_inr(emd_amount * 50)} (estimated from EMD at 2%)"
 
 
 LOGO_PATH = Path(__file__).resolve().parents[1] / "assets" / "mrgc-logo.jpeg"
@@ -139,11 +112,13 @@ def generate_tender_summary_pdf(tender: dict) -> BytesIO:
     ]
     if key_points:
         value_or_emd = key_points.get("estimated_value_or_emd")
+        if key_points.get("published_date"):
+            details.append(("Published Date", key_points.get("published_date")))
         details.extend([
             ("Bid End Date", key_points.get("bid_end_date")),
             ("Bid Opening Date", key_points.get("bid_opening_date")),
             ("Value / EMD", value_or_emd),
-            ("Budget", key_points.get("budget") or _estimated_budget(value_or_emd)),
+            ("Budget", key_points.get("budget")),
             ("Minimum Turnover", key_points.get("minimum_turnover_required")),
             ("Experience Required", key_points.get("experience_required")),
             ("Documents Required", ", ".join(key_points.get("documents_required") or [])),
@@ -153,6 +128,8 @@ def generate_tender_summary_pdf(tender: dict) -> BytesIO:
 
     table_rows = []
     for label, value in details:
+        if label == "Item Category" and value not in (None, "") and len(str(value)) > 600:
+            value = str(value)[:600].rsplit(" ", 1)[0] + "..."
         rendered_value = _contract_link(value) if label == "Contract Link" else _value(value)
         table_rows.append([
             Paragraph(f"<b>{escape(label)}</b>", styles["BodyText"]),

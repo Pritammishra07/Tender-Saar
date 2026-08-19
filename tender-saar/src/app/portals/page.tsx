@@ -5,6 +5,7 @@ import { procurementPortals } from "@/data/portals";
 const modeLabel = {
   live: "Live search",
   captcha: "User verification required",
+  otp: "Mobile OTP required",
   external: "Official portal link",
 };
 
@@ -28,7 +29,7 @@ export default function PortalsPage() {
                 {modeLabel[portal.mode]}
               </span>
               <div className="mt-6 flex gap-4 text-sm font-medium">
-                {portal.mode === "live" && <Link href="/search" className="flex items-center gap-1.5 text-[#D9A94E] hover:text-[#E5BC6B]"><Search className="h-4 w-4" /> Search</Link>}
+                {portal.mode !== "external" && <Link href="/search" className="flex items-center gap-1.5 text-[#D9A94E] hover:text-[#E5BC6B]"><Search className="h-4 w-4" /> Search</Link>}
                 <a href={portal.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-slate-300 hover:text-[#5FBFB3]"><ExternalLink className="h-4 w-4" /> Open portal</a>
               </div>
             </article>

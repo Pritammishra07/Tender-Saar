@@ -16,18 +16,20 @@ type Tender = {
 export default function HeroDashboard() {
   const [tenders, setTenders] = useState<Tender[]>([]);
   const [total, setTotal] = useState<number | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadLiveTenders() {
       try {
-        const params = new URLSearchParams({ source_site: "GeM Portal" });
-        const response = await fetch(`${API_BASE}/tenders/search?${params.toString()}`);
+        const response = await fetch(`${API_BASE}/tenders/dashboard`);
         if (!response.ok) return;
         const data = await response.json();
         setTenders((data.tenders || []).slice(0, 4));
         setTotal(typeof data.total_available === "number" ? data.total_available : null);
       } catch {
         // The main search experience remains available if live data is temporarily unavailable.
+      } finally {
+        setLoading(false);
       }
     }
     loadLiveTenders();
@@ -43,8 +45,10 @@ export default function HeroDashboard() {
         <span className="rounded-full bg-[#35B8A6] px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-wide text-[#0A1522]">LIVE</span>
       </div>
 
-      {tenders.length === 0 ? (
+      {loading ? (
         <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-white/5 bg-[#101E30] text-slate-400"><Loader2 className="mb-3 h-6 w-6 animate-spin text-[#D9A94E]" /> Loading current opportunities…</div>
+      ) : tenders.length === 0 ? (
+        <div className="flex h-64 items-center justify-center rounded-2xl border border-white/5 bg-[#101E30] px-6 text-center text-sm text-slate-400">Current opportunities are temporarily unavailable. Live keyword search remains available.</div>
       ) : (
         <div className="space-y-2.5">
           {tenders.map((tender, index) => (

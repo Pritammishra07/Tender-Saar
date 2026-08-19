@@ -18,3 +18,33 @@ class EProcCaptchaRequest(BaseModel):
 class EProcCaptchaVerifyRequest(BaseModel):
     session_id: str
     captcha: str
+
+
+class LiveTenderSummaryRequest(BaseModel):
+    title: str
+    department: Optional[str] = None
+    deadline: Optional[str] = None
+    reference_number: Optional[str] = None
+    description: Optional[str] = None
+    source_url: Optional[str] = None
+    source_site: Optional[str] = None
+    key_points: Optional[dict] = None
+    document_token: Optional[str] = None
+    document_url: Optional[str] = None
+    detail_token: Optional[str] = None
+
+
+class IrepsOtpRequest(BaseModel):
+    keyword: str
+    mobile: str
+
+
+class IrepsOtpVerifyRequest(BaseModel):
+    session_id: str
+    otp: str
+    captcha: Optional[str] = None
+
+
+class IrepsOtpSendRequest(BaseModel):
+    session_id: str
+    captcha: str

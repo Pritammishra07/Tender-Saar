@@ -50,7 +50,10 @@ def _gem_field(doc_text: str, label: str, next_labels: tuple[str, ...]) -> str |
         doc_text,
         flags=re.IGNORECASE | re.DOTALL,
     )
-    return " ".join(match.group(1).split()).strip(" :/") if match else ""
+    value = " ".join(match.group(1).split()).strip(" :/") if match else ""
+    # A missing subsequent label must not turn the rest of the bid document
+    # into one identity field and break the summary PDF layout.
+    return value[:600].rsplit(" ", 1)[0] if len(value) > 600 else value
 
 
 def extract_gem_identity_fields(doc_text: str) -> dict:

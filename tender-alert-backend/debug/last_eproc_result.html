@@ -1,0 +1,780 @@
+<html><head>
+	<base target="_self">
+	<title>ePublishing System, Government of India</title>
+<meta name="generator" content="Tapestry Application Framework, version 4.1.6-SNAPSHOT"><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"><title>eProcurement System</title><script type="text/javascript">djConfig = {"baseRelativePath":"/epublish/app?service=asset&path=%2Fdojo-0.4.3-custom-4.1.6%2F","preventBackButtonFix":false,"parseWidgets":false,"locale":"en-us"} </script><script type="text/javascript" src="/epublish/app?service=asset&amp;path=%2Fdojo-0.4.3-custom-4.1.6%2Fdojo.js"></script></head>
+<!-- BEGIN: HEADER -->
+
+<!-- Application: null -->
+<!-- Page: FrontEndAdvancedSearchResult -->
+<!-- Generated: Wed Aug 19 16:06:03 IST 2026 -->
+
+
+
+
+
+
+
+<body onload="MM_preloadImages('images/homeb.png','images/contactb.png','images/sitemapb.png')" onunload="" onpageshow="if (event.persisted) noBack();" id="Body"><iframe style="border: 0px; width: 1px; height: 1px; position: absolute; bottom: 0px; right: 0px; visibility: visible;" name="djhistory" id="djhistory" src="/epublish/app?service=asset&amp;path=%2Fdojo-0.4.3-custom-4.1.6%2Fiframe_history.html"></iframe><script type="text/javascript" src="/epublish/app?service=asset&amp;path=%2Fdojo-0.4.3-custom-4.1.6%2Fdojo2.js"></script>
+<script type="text/javascript">
+dojo.registerModulePath("tapestry", "/epublish/app?service=asset&path=%2Ftapestry-4.1.6%2F");
+</script>
+<script type="text/javascript" src="/epublish/app?service=asset&amp;path=%2Ftapestry-4.1.6%2Fcore.js"></script>
+<script type="text/javascript">
+dojo.require("tapestry.namespace");
+tapestry.requestEncoding='UTF-8';
+</script>
+<link rel="stylesheet" type="text/css" href="/epublish/css/nicgep_web_style.css">
+
+
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="no-cache">
+<meta http-equiv="Expires" content="-1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<noscript>
+	<meta http-equiv="Refresh" content="2;url=https://eprocure.gov.in/epublish/app?page=ErrorNotice&amp;service=page" id="Any"></meta> 
+</noscript>
+<link href="includes/dialog/dialog_box.css" rel="stylesheet" type="text/css">
+<link rel="shortcut icon" href="images/nation.ico">
+<!-- Javascript -->
+<script language="JavaScript" type="text/JavaScript" src="includes/evaluator.js"></script>
+<script language="javascript" src="includes/MessageDigest.js"></script>
+<script language="JavaScript" type="text/JavaScript" src="includes/dialog/dialog_box.js"></script>
+<!-- End -->
+<script language="JavaScript" type="text/JavaScript">
+<!--
+	function MM_swapImgRestore() { //v3.0
+	  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+	}
+	
+	function MM_preloadImages() { //v3.0
+	  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+	    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+	    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+	}
+	
+	function MM_findObj(n, d) { //v4.01
+	  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+	    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+	  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+	  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+	  if(!x && d.getElementById) x=d.getElementById(n); return x;
+	}
+	
+	function MM_swapImage() { //v3.0
+	  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+	   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+	}
+//-->
+</script>
+
+
+
+
+
+
+	
+	<script type="text/javascript">
+
+	if(navigator.appName == 'Microsoft Internet Explorer')
+	{
+	document.onkeydown = fnCheckKeysMIE;
+	}
+	else if(navigator.appName == 'Netscape')
+	{
+	document.onkeydown = fnCheckKeysNMF;
+	}
+	
+	function fnCheckKeysNMF(event)
+	{
+	
+	var e=event? event : window.event;
+	var event_element=e.target? e.target : e.srcElement;
+	
+	if (event.ctrlKey && (event.keyCode==78 || event.keyCode==84 || event.which==78 || event.which==84))
+	{
+	return false;
+	}
+	
+	if (event.altKey && (event.keyCode==37 || event.which==37))
+	{
+	return false;
+	}
+	
+	if (event.keyCode==8 && (event_element.tagName != 'INPUT' && event_element.tagName != 'TEXTAREA'))
+	{
+	return false;
+	}
+	
+	}
+	
+	function fnCheckKeysMIE()
+	{
+	
+	var e=event? event : window.event;
+	var event_element=e.target? e.target : e.srcElement;
+	
+	if (event.ctrlKey && (event.keyCode==78 || event.keyCode==84 || event.which==78 || event.which==84))
+	{
+	return false;
+	}
+	
+	if (event.altKey && (event.keyCode==37 || event.which==37))
+	{
+	return false;
+	}
+	
+	if (event.keyCode==8 && (event_element.tagName != 'INPUT' && event_element.tagName != 'TEXTAREA'))
+	{
+	return false;
+	}
+	
+	}
+
+	window.history.forward();
+	function noBack(){ window.history.forward(); }
+	
+	</script>
+		
+	<div id="content">
+		<table width="1004" height="100%" border="0" align="center" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+			<tbody><tr>
+				<td valign="top" height="40">
+					<table width="1000" border="0" align="center" cellspacing="0" cellpadding="0">
+    <tbody><tr> 
+    <td>
+		<table width="100%" height="22" border="0" cellpadding="0" cellspacing="0" id="Menu">
+		 <tbody><tr><td width="210" height="22" style="background-color:#BE5825;" align="right" class="date"><a id="link1" name="link1" class="Menu" href="/epublish/app?page=WebScreenReaderAccess&amp;service=page">Screen Reader Access</a>
+				
+		  </td>
+		</tr></tbody></table>
+		</td>
+		</tr>
+   <tr> 
+    <td width="1005"><img border="0" width="1005" alt="Logo" src="images/topban.png" usemap="#Map" height="83" id="Any_0"></td>
+  </tr>		
+  <tr>
+    <td height="1" style="background-color:#D88860;"></td>
+  </tr>
+
+  <tr> 
+    <td>
+		<table width="100%" height="22" border="0" cellpadding="0" cellspacing="0" id="Menu">
+        <tbody><tr> 
+          <td width="210" height="22" style="background-color:#BE5825;" align="center" class="date">
+				19-Aug-2026 
+		  </td>
+          <td align="center" style="background-color:#D26A35;">
+	           <span id="If">
+					<span id="For">
+						
+		             	 <span>
+							<a id="link1" name="link1" title="Search" class="Menu" href="/epublish/app?page=FrontEndAdvancedSearch&amp;service=page" target="_self">Search</a>
+						</span>
+						<span class="divider1" id="Insert_2">|</span>
+					</span><span id="For_0">
+						
+		             	 <span>
+							<a id="link1" name="link1" title="Active Tenders" class="Menu" href="/epublish/app?page=FrontEndLatestActiveTenders&amp;service=page" target="_self">Active Tenders</a>
+						</span>
+						<span class="divider1" id="Insert_2_0">|</span>
+					</span><span id="For_1">
+						
+		             	 <span>
+							<a id="link1" name="link1" title="Tenders by Closing Date" class="Menu" href="/epublish/app?page=FrontEndListTendersbyDate&amp;service=page" target="_self">Tenders by Closing Date</a>
+						</span>
+						<span class="divider1" id="Insert_2_1">|</span>
+					</span><span id="For_2">
+						
+		             	 <span>
+							<a id="link1" name="link1" title="Corrigendum" class="Menu" href="/epublish/app?page=FrontEndLatestActiveCorrigendums&amp;service=page" target="_self">Corrigendum</a>
+						</span>
+						<span class="divider1" id="Insert_2_2">|</span>
+					</span><span id="For_3">
+						<span id="If_0_3">
+				            <a id="link1" name="link1" title="CPPP HOME" class="Menu" href="http://eprocure.gov.in/cppp" target="_blank">CPPP HOME</a>
+		             	 </span>
+		             	 
+						<span class="divider1" id="Insert_2_3">|</span>
+					</span><span id="For_4">
+						
+		             	 <span>
+							<a id="link1" name="link1" title="Results of Tenders" class="Menu" href="/epublish/app?page=ResultOfTenders&amp;service=page" target="_self">Bid Awards</a>
+						</span>
+						
+					</span>
+	          </span>
+	          
+          </td>
+          <td width="215" valign="middle" style="background-color:#BE5825;">
+			<table width="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+              <tbody><tr> 
+                <td width="28%"><div align="center"><a id="homeLink" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image4','','images/homeb.png',1)" page="Home" href="/epublish/app?service=restart"><img src="images/homea.png" alt="Home" name="Image4" width="47" height="18" border="0"></a></div></td>
+                <td width="40%"><div align="center"><a id="PageLink_6" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image5','','images/contactb.png',1)" href="/epublish/app?page=FrontEndContactUs&amp;service=page"><img src="images/contacta.png" alt="Contact Us" name="Image5" width="78" height="18" border="0"></a></div></td>
+                <td width="32%"><div align="center"><a id="PageLink_7" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image6','','images/sitemapb.png',1)" href="/epublish/app?page=SiteMap&amp;service=page"><img src="images/sitemapa.png" alt="Sitemap" name="Image6" width="63" height="18" border="0"></a></div></td>                 
+              </tr>
+            </tbody></table></td>
+        </tr>
+      </tbody></table></td>
+  </tr>
+  <tr>
+	<td>
+		<table width="100%" cellspacing="0" cellpadding="0">
+	<tbody><tr>
+		<td class="notice" width="20" align="right"><img src="images/notice.png" width="15" height="16" alt="Notices"> </td>
+		<td class="notice_strip">
+			<marquee align="left" id="gepNotice" onmouseover="this.stop();" onmouseout="this.start();" scrolldelay="200">
+				
+				<span>
+					ePublishing System, Government of India
+				</span>
+			</marquee>
+		</td>
+	</tr>
+</tbody></table>
+	</td>
+  </tr>
+</tbody></table>
+<map name="Map">
+  <a id="PageLink_8" shape="circle" coords="43,43,37" href="/epublish/app?page=Home&amp;service=page"></a>
+</map>
+
+				</td>
+			</tr>
+			<tr>
+				<td valign="top">
+					<table width="100%" height="100%" cellspacing="0" cellpadding="0" border="0">
+						<tbody><tr>
+
+							<td width="214" class="navigation"><script language="javascript">
+
+	// Script to view document in popup
+	function popup(mylink, windowname)
+	{
+		if (! window.focus)return true;
+		var href;
+		if (typeof(mylink) == 'string')
+	 		href=mylink;
+		else
+			href=mylink.href;
+			window.open(href, "Popup", 'location=no, scrollbars=yes, toolbar=no, width=700, height=550, directories=no, menubar=no, resizable=yes, status=no, titlebar=yes');
+			return false;   
+	}
+
+</script>
+
+<table width="100%" height="100%" cellspacing="0" cellpadding="0" class="left_nav">	
+	
+	<tbody><tr> 
+         <td height="10"></td>
+     </tr>
+     	
+	<tr>
+		<td valign="top">
+			<span id="If_2">
+					</span><span id="If_0_5">
+							<span id="If_3">
+			             		</span></span><span id="If_0_6">
+							
+			             	 <span>
+				             	 </span></span><span id="If_0_7">
+							
+			             	 <span>
+				             	 </span></span><span id="If_0_8">
+							
+			             	 <span>
+				             	 </span></span><span id="If_0_9">
+							
+			             	 <span>
+				             	 </span></span><span id="If_0_10">
+							
+			             	 <span>
+				             	 </span></span><span id="If_0_11">
+							
+			             	 <span>
+				             	 </span></span><span id="If_0_12">
+							
+			             	 <span>
+				             	 </span></span><span id="If_0_13">
+							
+			             	 <span>
+				             	 </span></span><span id="If_0_14">
+							
+			             	 <span>
+				             	 </span></span><span id="If_0_15">
+							
+			             	 <span>
+				             	 </span></span><span id="If_14">
+					</span><table width="214" border="0" cellspacing="0" cellpadding="0">
+				<tbody><tr id="For_6">
+						</tr><tr> 
+					             	<td height="37" background="images/textbg.png" align="center"><a id="GenericLink" title="Reports" class="link1" href="https://gepnicreports.gov.in/eprocreports/epub" target="_blank">MIS Reports</a></td>
+					             </tr>
+			             	 
+			             	 
+			             	 
+			             	 <tr> 
+				                <td height="10"></td>
+				             </tr>
+			             	 
+						
+					<tr id="For_7">
+						</tr><tr> 
+				                	<td height="37" background="images/textbg.png" align="center"><a id="PageLink" title="Tenders by Location" class="link1" href="/epublish/app?page=FrontEndTendersByLocation&amp;service=page" target="_self">Tenders by Location</a></td>
+				             	 </tr>
+			             	 
+			             	 
+			             	 <tr> 
+				                <td height="10"></td>
+				             </tr>
+			             	 
+						
+					<tr id="For_8">
+						</tr><tr> 
+				                	<td height="37" background="images/textbg.png" align="center"><a id="PageLink_0" title="Tenders by Classification" class="link1" href="/epublish/app?page=FrontEndTendersByClassification&amp;service=page" target="_self">Tenders by Classification</a></td>
+				             	 </tr>
+			             	 
+			             	 
+			             	 <tr> 
+				                <td height="10"></td>
+				             </tr>
+			             	 
+						
+					<tr id="For_9">
+						</tr><tr> 
+				                	<td height="37" background="images/textbg.png" align="center"><a id="PageLink_1" title="Tenders in Archive" class="link1" href="/epublish/app?page=FrontEndTendersInArchive&amp;service=page" target="_self">Tenders in Archive</a></td>
+				             	 </tr>
+			             	 
+			             	 
+			             	 <tr> 
+				                <td height="10"></td>
+				             </tr>
+			             	 
+						
+					<tr id="For_10">
+						</tr><tr> 
+				                	<td height="37" background="images/textbg.png" align="center"><a id="PageLink_2" title="Cancelled Tenders" class="link1" href="/epublish/app?page=WebCancelledTenderLists&amp;service=page" target="_self">Cancelled/Retendered</a></td>
+				             	 </tr>
+			             	 
+			             	 
+			             	 <tr> 
+				                <td height="10"></td>
+				             </tr>
+			             	 
+						
+					<tr id="For_11">
+						</tr><tr> 
+				                	<td height="37" background="images/textbg.png" align="center"><a id="PageLink_3" title="Downloads" class="link1" href="/epublish/app?page=StandardBiddingDocuments&amp;service=page" target="_self">Downloads</a></td>
+				             	 </tr>
+			             	 
+			             	 
+			             	 <tr> 
+				                <td height="10"></td>
+				             </tr>
+			             	 
+						
+					<tr id="For_12">
+						</tr><tr> 
+				                	<td height="37" background="images/textbg.png" align="center"><a id="PageLink_4" title="D" class="link1" href="/epublish/app?page=FrontEndDebarmentList&amp;service=page" target="_self">Debarment List</a></td>
+				             	 </tr>
+			             	 
+			             	 
+			             	 <tr> 
+				                <td height="10"></td>
+				             </tr>
+			             	 
+						
+					<tr id="For_13">
+						</tr><tr> 
+				                	<td height="37" background="images/textbg.png" align="center"><a id="PageLink_5" title="Announcements" class="link1" href="/epublish/app?page=WebAnnouncements&amp;service=page" target="_self">Announcements</a></td>
+				             	 </tr>
+			             	 
+			             	 
+			             	 <tr> 
+				                <td height="10"></td>
+				             </tr>
+			             	 
+						
+					<tr id="For_14">
+						</tr><tr> 
+				                	<td height="37" background="images/textbg.png" align="center"><a id="PageLink_9" title="Awards" class="link1" href="/epublish/app?page=WebAwards&amp;service=page" target="_self">Recognitions</a></td>
+				             	 </tr>
+			             	 
+			             	 
+			             	 <tr> 
+				                <td height="10"></td>
+				             </tr>
+			             	 
+						
+					<tr id="For_15">
+						</tr><tr> 
+				                	<td height="37" background="images/textbg.png" align="center"><a id="PageLink_10" title="Site compatibility" class="link1" href="/epublish/app?page=SiteComp&amp;service=page" target="_self">Site compatibility</a></td>
+				             	 </tr>
+			             	 
+			             	 
+			             	 <tr> 
+				                <td height="10"></td>
+				             </tr>
+			             	 
+						
+					<tr id="For_16">
+						</tr><tr> 
+				                	<td height="37" background="images/textbg.png" align="center"><a id="PageLink_11" title="FrontEndParticipatingSites" class="link1" href="/epublish/app?page=FrontEndParticipatingSites&amp;service=page" target="_self">Related Links</a></td>
+				             	 </tr>
+			             	 
+			             	 
+			             	 <tr> 
+				                <td height="10"></td>
+				             </tr>
+			             	 
+						
+					<tr id="For_17">
+						
+					</tr><tr id="For_18">
+						
+					</tr><tr id="For_19">
+						
+					</tr>
+					
+					<tr> 
+		                <td height="10"></td>
+		             </tr>
+				
+				
+				<tr> 
+	               		<td height="30" align="center">
+							<table width="160" height="114" border="0" align="center" cellpadding="0" cellspacing="0">
+								<tbody><tr id="For_21"> 
+				             		</tr><tr>
+				             			<td height="15" valign="top"><a id="GenericLink_0" title="National Portal of India - External Link that open in a new window" href="http://india.gov.in" target="_blank"><img border="0" width="160" src="images/indiagovin.png" height="34" id="Any_1"></a></td>
+				             		</tr>
+				             		 <tr> 
+						                <td height="10"></td>
+						             </tr>
+				             	 <tr id="For_22"> 
+				             		</tr><tr>
+				             			<td height="15" valign="top"><a id="GenericLink_0_0" title="link" href="https://gepnic.gov.in" target="_blank"><img border="0" width="160" src="images/Gepnic Logo.png" height="34" id="Any_2"></a></td>
+				             		</tr>
+				             		 <tr> 
+						                <td height="10"></td>
+						             </tr>
+				             	 <tr id="For_23"> 
+				             		</tr><tr>
+				             			<td height="15" valign="top"><a id="GenericLink_0_1" title="CPPP on eProcurement - External link that opens in a new window" href="http://eprocure.gov.in/cppp" target="_blank"><img border="0" width="160" src="images/cppp-img.png" height="34" id="Any_3"></a></td>
+				             		</tr>
+				             		 <tr> 
+						                <td height="10"></td>
+						             </tr>
+				             	 
+							</tbody></table>
+				 		</td>
+	             	</tr>					
+					
+				
+				<tr> 
+					<td height="30" align="center">&nbsp;</td>
+			  	</tr>							
+			  	
+			</tbody></table>
+		</td>
+	</tr>
+	
+</tbody></table></td>
+							<td class="page_content" valign="top">
+							<!-- Page content starts here -->
+								
+	<script language="javascript">
+
+		function popup(mylink, windowname)
+			{
+				if (! window.focus)return true;
+				var href;
+			if (typeof(mylink) == 'string')
+				href=mylink;
+			else
+				 href=mylink.href;
+				window.open(href, "Popup", 'location=no,scrollbars=1,toolbar=no,left=350,top=50,height=400,width=800,directories=no, menubar=no, resizable=1');
+					return false;   
+			}			
+
+	</script>
+	
+	
+	<table width="100%" height="100%" border="0" align="center" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+		<tbody><tr>
+			<td class="page_content">
+				<table width="100%" height="100%" cellspacing="0" cellpadding="0" border="0">
+					<!-- Page links -->
+					<tbody><tr>
+						<td height="100%" valign="top">
+							<!-- Interface -->
+							<table width="100%" height="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+								<tbody><tr> 
+									<td valign="top" class="page_content">
+										<!-- interface_elements -->						
+										<div style="display:none;" id="AdvancedSearchhidden"><input type="hidden" name="formids" value="tokenSecret,If_16,If_0_20,iterRows_0,If_18,If_20,If_22,If_24,If_26,If_28,If_30">
+<input type="hidden" name="seedids" value="ZH4sIAAAAAAAAAF2PQU7DMBBF0wU3maUXcdSEskwQRZUKQhSJZWScKbFIZyLbVCpn4mrcgUkdoYqN/b+//fzn+ye7+sqyxe2iVgH90VmEXI3mfdosH0YmpHjWFI0j9KIDhuCYJjXK8opvDfvuHG1IKBF0pXY9DoOc1HSCpWq4O6WrLzw2hhJocPShoVKbPehSrdlDUYppc9A36m4ICHo1I1stlFkWUKqeD7iV50J5kraTbKtLc52+e+SYZvoLVinY4j4+IH2Ku0ep4+w/HOjiMpFShXpGkjnnYeruaMhit0PjbQ/5L6A+Yb5MAQAA">
+<input type="hidden" name="component" value="AdvancedSearch">
+<input type="hidden" name="page" value="FrontEndAdvancedSearchResult">
+<input type="hidden" name="service" value="direct">
+<input type="hidden" name="session" value="T">
+<input type="hidden" name="submitmode" value="">
+<input type="hidden" name="submitname" value="">
+<input type="hidden" name="tokenSecret" id="tokenSecret" value="ScuuWV2k319082026160603">
+<input type="hidden" name="If_16" value="T">
+<input type="hidden" name="If_0_20" value="F">
+<input type="hidden" name="iterRows_0" value="VZH4sIAAAAAAAAAGVSv28TMRh1UiohUqq2sHRAssTSSs3lB6FNy5Q0AV11LSiJEGKJ3Dv34vbONrYvTaUKlQWGDmUAhCoGBsYy8R8ww8iGBEKsIHVC/Biwc1c1gZvsd9/33vfe56NvYFQKYPmsa1HiWj7m1jZel0RhC1NF1I7lIIWlqriKdHELUw8L+ezP0sHH5+VOGow7IOMGTBLq13SdAlPOJuqiXICon2sqofFrDhhzGVUCucrU3AP3QaqPCUF8TRiFUoELA31VxgKMqG4852GOhAr1KElbmngKTAwUO6wvkWEc02SKpDTDo/WAyM4ANCIpG9ayqcI+FprhvOqbqyJJXNszDSMOOBuD8d1wxvcG3lhjw1CLqAAPQ7dREP0TSY3pmbBxts3Elq1wmEj1uAIX88VsE/NsMV+ch/niUj4Pb61yvZ5JQ2AZAivJ5j0Uex9e/PqeBqm7YLRrhHo8pcCMTT2CKGwggWFdR9eR0CGhXqe3u2s36g5c7mgugTTr+ClrP8T9r4/fHVz+pClXTigFmDgtWovCdSweHj29lHnyeT8NQI8D800eTv8/+xUzu4YLpWwl8hN4PrY07CjZwNSXl69+PHhU1vL2ibxJZkwrpKQ5ZWK14596g4avbfzU2uVSubBQbBd00DfqqznzJ1fNLSwW8ldLiwpsNiPOg505aFOpUBAgRRidg+ZN6+eiDwIR83Agoh5cZmFIpNQVBmEb8CbFMPZtbvVa9k7jOmxy7CrBQqw0PFPF1O3AFuOzciiueNV7b96uzG79PqNt1YZsVfDxa+Nn0Nrh9F9Vn28DkAMAAA==">
+<input type="hidden" name="If_18" value="F">
+<input type="hidden" name="iterRows_0" value="VZH4sIAAAAAAAAAGVTv08UQRgdDkmMhwTQEpNJLIQEdu8OhBOrg7uYJcuPcBcLGzK3O+yN7M4sM7MHJIRgowUFFmoMsbCwpPM/sNbSzkRjbDWxMlEKv7ldwp1uNfv2fe997/tmT7+jASWRFYi2xZlnBTS2dmhTMU0tyjXTe5ZLNFW64mnWpg3KfSrVi7P5408vy60cGnJR3guFYjyoAk+jUfchaRM7JDyw61oCftdFg57gWhJPG842OkB9HUxKFoBgEimNrnXVLQgRUsKh8IpPYyJ1BK1kZTnmazTcRXZFxyIvYsqzLjJqPk6aIVOtLqhfcdHr5XBNAypB4aruhFsginmObwr6XXQ5BdN3o5m+r9PNFdELNZgOaS90n4TJPyOpCuiJmmQ7Qm45mkaZ1W6s0fVCaapO46lSoTSLC6X5QgGvLcewnhEjYBkBK5vNBywPP776/SOH+h6ggbYx2o37NBp3uM8Ix+tEUlyD0bUUdlkE6/T39531mosXW6AlCagOXah2hnj07en745ufQXLpXFKi4QvSShI1qXx8+vxG/tmXoxxCuzEyz8jJ2P+9T5veAS7OTFWSIINn00i9ibINjH59/ebXoydlsHfO7c1kBsEhp8wpn7r9PIMNGr0Nk6e6UZ4pF+dubxRh0Pdqy7b5Yi/Yc3eKhdnytEYH9SSOw71J7HClSRgSzQSfxA2403Bd4CAJMxcHE+7jRRFFTClgGASLTbzKKU6Dg4CfdP6CcA+ISRxSH6+FREUE12PqaSkiqoE37iyu2ZVa3V6t1SdUzwjT9R++fbc0sfXnEkSt9kStNLdvmYzdcU/G/gJy2XFkpAMAAA==">
+<input type="hidden" name="If_20" value="F">
+<input type="hidden" name="iterRows_0" value="VZH4sIAAAAAAAAAGVSz2sTQRidJJaKqaWtHhUGBEFIdvOj1lBP+QGask2lKR4EKZPdyWbsZmad+TaNCFIveuihHlSkePDgsTf/A8969CYookcFT4J6cCabkKTuab833/fevDff0Xc0oySyfNGzOHMtn4bWLm0pBtSiHBjcsxwCVEHZBdajW5R7VKrnf1cPPr4odZJo3kFpNxCKcb+m+wAtOXdIj9gB4b7dBKnxqw6acwUHSVwwPXfRA5QYYFIyXxNGXQXozMRcRYiAEq4HT3k0JBK6+irDsSTzAC1MNDtiIJEWIeXDWwxb02HUCpjqTEApxcW0Vp0D9anUDKdhYK5CFHPrnhlIOehkDMa14YzrTdpuiGloi0FAp6GbJIiORVIT+k7UONsVcqcOtDuU6oeAzhZy2XLkZwu5wgrO51dzOVxeD/XzLBoCyxBYw2zeY7n34eXvH0mUuIVmekaoHyYAFRsEmOAkwJWIBZ4OROGq4Apk5JoDXchQyEETdlhXv7OnBebHAoM8978+eXdw4ZNmXxuxS7QwbmpE3RaVj46enU8//byfRKgfIvMtHs7+b6NobGg4XxzDuRUD31ifNjd8jKUvr17/evi4pOXrI3kT0pxWSCnzl47Vfn7T6Rq+7UalWt0uLZfylwvbeUDnTG03K9fsjVq9eb1sN+pbdmElW7hiLxcBBZuUi14cgmhjvZrM7A529Z5JiqUQXZXBXgx2SBBk8A4Dt0N5BtM+UGkCbhOXeBQT7mFfbxgmgJ1BVRvxNMpOdcNSU8nFC7D35u3apZ0/J7TD2pTD8v2Lt02Uky4PZ/8BEfp1z6YDAAA=">
+<input type="hidden" name="If_22" value="F">
+<input type="hidden" name="iterRows_0" value="VZH4sIAAAAAAAAAGVTv2/TQBi9pj+ESKnagsSEdBILlaiTpqiKyuQqDXIV2iiJGFiqi/3FPurcmbtz2kgVKgsMHdqBIgYGhBi78R8ww8iGVIQYoSsSMHBnuzQBT3dP733v+953Pv6OxqVAls97FqOu5UNkbUNbUgUWMEVV36oRBVLZrqI9aAHzQMjnv5cPPr0oBzk0VUN5N+SSMr+ieQrN1h6QHimEhPmFphIav11Dky5nShBXGc5D9AiNJJgQ1NcF465U6PKAboXzEAjTwoseRESorm4lk+Wop9D0ALnGE4s8j4BlXWTUfBS3QyqDAWhUMj7s5TAFPghd4ZJKhlshkrqOZwSjNXQhBdO7qZneG9BZ58NQi6oQhqF7JIz/iaTCdU9gJtvmYstR0M2sdiKFrhRL802I5kvF0hIuLi4Xi7h+N9LrmTEFLFPAyrL5gMXex5c/T3No5D4a7xmjnWhEIacOTFLOcDVmHm6AH4dEcdHHRF8r0IOQRyZNbMcq4ELvd3fXYR0uukQZWQvcgPGQ+31tO3Vum6S8//Xw/cH1E+25duYp0PQ5aT3utkE8OT66ln/2eT+H0E6EzDdzNPH/cItmOAMvzNuxn8ILpRQeHjlb0eyXV29+PH5a1vbOmb2JblI7jElzyqdu3071ik29zXq1UbE3y7eWyuXy5oJCMwlQsO80nIIhFEoKvW5U67jKBV5lPvEhCWejg1uCUPOesK2fqNu/4aw25xJaM25LV1A9KLa3iQAGUt7Eq17spgnaOui/4kSgyBYEPDQ/Dt5geD2SuEmYG5A+djTfFxQ3wU+Ms4WBh1f6uBUArneER+RQyukT2nv7bm1u69eYTqMylIZ9ePVkT8cwmMjRxB8f4LdA6AMAAA==">
+<input type="hidden" name="If_24" value="F">
+<input type="hidden" name="iterRows_0" value="VZH4sIAAAAAAAAAF1SMWzTQBS9plRCpFRtYa10EmJAamw3rapQpjTJ4MRUqI4YWKqLfXWO2nfm7jttF1QWGDqUoSAGJBgYqy7sDMwwsiGBECOwIgEDd07aJj3J0v3n/9/7//07+okmlERWJHoWZ4EV0dTaph3FgFqUA4NdyyNAFVQDYD3apjykUj3/t3Lw+UWlW0BTHioGsVCMR3WdB2jWu096xI4Jj2wfpMZveWgyEBwkCcDkPEAP0ViOSckiTZglCtCVobpVIWJKuC68FNKUSEh0K4OyAgsBTQ8leyKXKIqU8kEXg9RimnViprpD0LjiYlTL5UAjKjXDZciHWyWKBW5oCsY9dLEP9mPD2Y/X6eaaGIXaDGI6Ct0lcXbOkrrQPVEz2baQWy7QZCC1kwK6WnZK1SwqlZ3yMnYWVxYdfOd2qtczYwgsQ2ANvPmI5d6nl39+FdDYPTTRM0I76Rig640wCwgwwUmMa4KrLAbCQWGXh4xgjyV6s6GmnDqjzB3c//70w8G1L5qvecIn0fRZ0lqWdKh8fPRsrnj4db+A0E6KzJk5PD7f+NKKYxrX8OJCqZnFo/OMjjOwf/bb6ze/Hz2paHn3RN7YMqkVJpS5FftqP17p9Rm+jUa95noblaXlinNzYwHQXCPUgF1v+LZfs/2WvV6ttW2TajtOGdA7n8Y0MM5gsYn9XaW9x7m8JCAk3tQfdCn2szSNd/UfBSSOcyvntZNJwpTSd/3EMOEhbkvC8kCTLTvYDxjlAcU1/VIlVfOnQItp803BuugIYIGyq65dE6EpPeVgPJdWQVdvVxnKJkmSLK9rEdVNmFQj2+g/o72375s3tv5e0K7Vz7uWn2HnDo//Ax8pmfnsAwAA">
+<input type="hidden" name="If_26" value="F">
+<input type="hidden" name="iterRows_0" value="VZH4sIAAAAAAAAAG1TMW8TMRR2U4pQU6q2sCJZYqFSck0CraIyJY2qpk1KRKMOLJV7cS+mPvuwfUmDKtQsMHQoAyAGBgbGbvwDZhgZkBAgxAoDUgUCBp5zaZtD3OR7fu/7vve958OvaEQr5Hiy5QjmOh4NnDbd1MxQhwrDTMepEEO1KbiGtWidigZV+smf+YP3T/PNBBqvoKTLpWbCK0GeQVOV26RFZjgR3syaURC/XkFjrhRGEdfYnDvoHhrqxZRiHgCGvjbowkBdUUpOiYDC0QYNiDI+SOmXJVjDoImB5IrsUSRlQEVfRT81GYSbnOnmQGhYCxnnKgtDPaoA4bzpNVckmrnlhi0YrqBzUTD6t5jR/026tSrjoToznMZD64SH/1hSkqCJ2s7aUm2XDfX7VDuBQRdz2XQh9NK5TG4OZ3PzmQyuVQMYz6QFcCyA0/fmDVZ7b5/9+pZAQ7fQSMsS7QRDBk2vENHgBNekMriuQm12d1dkrZ6uEpgFxaUTPwF2/BS25+L+l4evDy5/BMzlY0yFJk6TVkN/k6r7h48vJR992k8gtBMg+012j/4jfhbEQzibTy+HIt5TvKX+CKY+P3/xo/sgD/TlY3przRgwnNX2lIzY3v00aNLibazU6hv5a7nMbH4ja9BoaSGdyc3YG4M+rIVBwDspXBbaEM6JYVKk8IL0faY1nGFXUuAQYfaEwTXc06F6iVhu4atzGbDLU5TiJanYXVhhwvEio7xhr9cZbeMrS4s31qfxYsg5rka4uKhYw6N4jfkhsEqF28w0MdjRoURpbCUEijap0PCgcEGIEGCroAOWhgiXQkL0WDAxIAA2iXQgw040haPxOljHBhNt1d7LV8vT27/PgIGlmIGFbvG7dW7QxO7RX5ZVnL77AwAA">
+<input type="hidden" name="If_28" value="F">
+<input type="hidden" name="If_30" value="F">
+</div><table align="center" border="0" cellpadding="0" cellspacing="0" width="92%">
+											<form method="post" action="/epublish/app" id="AdvancedSearch"></form>
+
+												
+												<tbody>
+													<tr valign="middle">
+														<td class="text3" height="20">
+															<span id="If_16">	
+																</span><table width="100%" cellspacing="0" cellpadding="0" class="list">
+																<tbody><tr>
+																	<td>&nbsp;</td>
+																</tr>
+																<tr>
+																	<td valign="left" width="100%">
+																		<table>
+																			<tbody><tr>
+																				<td valign="bottom" class="pageheader" width="100%"></td>
+																				<td width="100%" align="right">
+																					<div class="black" align="right">
+																					
+																						<!--<a href="javascript:history.go(-1)"><IMG src="images/back.png" border=0></a>
+																				
+																						--><a id="DirectLink" title="Back" class="customButton_link" value="Back" href="/epublish/app?component=%24DirectLink&amp;page=FrontEndAdvancedSearchResult&amp;service=direct&amp;session=T">
+																							Back
+																						</a>
+																					</div>
+																				</td>
+																			</tr>
+																		</tbody></table>
+																	</td>														
+																</tr>
+																<tr>																									
+																	<td>&nbsp;</td>
+																</tr>
+																<tr>
+																	<td valign="bottom">
+																		<table>
+																			<tbody><tr>																		
+																				<td valign="bottom" class="pageheader" align="left">Tender List :</td>			
+																				<td valign="bottom">
+																					<b>Open Tender</b>
+																				</td>
+																			</tr>
+																		</tbody></table>
+																	</td>
+																</tr>
+																<tr>
+																	<td>&nbsp;</td>
+																</tr>																										
+																<tr>
+																	<td bgcolor="#757575">
+																		
+
+<table border="0" bgcolor="#f7f7f7" cellpadding="0" width="100%" cellspacing="1" id="table" class="list_table">
+	
+																			<tbody><tr class="list_header">
+																				<td width="5%">S.No</td>
+																				<td width="15%">e-Published Date</td>
+																				<td width="15%">Closing Date</td>
+																				<td width="15%">Opening Date</td>
+																				<td width="20%">Title and Ref.No./Tender ID</td>
+																				<td width="15%">Organisation Chain</td>
+																																								
+																			</tr>																																	
+																			
+
+
+	<tr class="even" id="informal">
+		
+																				<td align="center">1.</td>        																													
+																				<td align="center">14-Aug-2026 06:00 PM</td>
+																				<td align="center">02-Sep-2026 02:00 PM</td>
+																				<td align="center">02-Sep-2026 02:30 PM</td>
+																				<td align="center"><a id="DirectLink_0" title="View Tender Information" href="/epublish/app?component=%24DirectLink_0&amp;page=FrontEndAdvancedSearchResult&amp;service=direct&amp;session=T&amp;sp=SGuvYBwB169LGFIPWSUW%2Ftg%3D%3D">[Supply, Installation, testing, training and Commissioning of One Number of ED-XRF Spectrometer (Bench Top)]</a>
+																				[GEM/2026/B/7910549][2026_IRELD_848172_1]
+																				</td>
+																				<td align="center">
+																					Indian Rare Earths Limited||IREL Chavara
+																				</td>
+																				
+																			
+	</tr>
+
+	<tr class="odd" id="informal_0">
+		
+																				<td align="center">2.</td>        																													
+																				<td align="center">14-Aug-2026 06:00 PM</td>
+																				<td align="center">02-Sep-2026 02:00 PM</td>
+																				<td align="center">02-Sep-2026 02:30 PM</td>
+																				<td align="center"><a id="DirectLink_0_0" title="View Tender Information" href="/epublish/app?component=%24DirectLink_0&amp;page=FrontEndAdvancedSearchResult&amp;service=direct&amp;session=T&amp;sp=S%2F9FS3tHCp9LsSmZ%2B%2BxkPPg%3D%3D">[Supply, Installation, Testing, Training and Commissioning  of One Number Inductively Coupled Plasma Spectrometer (ICP/AES/OES)]</a>
+																				[GEM/2026/B/7910683][2026_IRELD_848175_1]
+																				</td>
+																				<td align="center">
+																					Indian Rare Earths Limited||IREL Chavara
+																				</td>
+																				
+																			
+	</tr>
+
+	<tr class="even" id="informal_1">
+		
+																				<td align="center">3.</td>        																													
+																				<td align="center">13-Aug-2026 06:30 PM</td>
+																				<td align="center">20-Aug-2026 11:00 AM</td>
+																				<td align="center">20-Aug-2026 11:30 AM</td>
+																				<td align="center"><a id="DirectLink_0_1" title="View Tender Information" href="/epublish/app?component=%24DirectLink_0&amp;page=FrontEndAdvancedSearchResult&amp;service=direct&amp;session=T&amp;sp=SKnJZhx37XbLqas5e7Ezelw%3D%3D">[Renovation of training centre rooms, dining hall, kitchen, external facade and gate at L and D centre NALCO.]</a>
+																				[NBCC/SBG/ODISHA/NIT/26-27/43][2026_NBCC_848152_1]
+																				</td>
+																				<td align="center">
+																					National Buildings Construction Corporation Limited
+																				</td>
+																				
+																			
+	</tr>
+
+	<tr class="odd" id="informal_2">
+		
+																				<td align="center">4.</td>        																													
+																				<td align="center">01-Aug-2026 12:30 PM</td>
+																				<td align="center">02-Sep-2026 03:00 PM</td>
+																				<td align="center">02-Sep-2026 03:30 PM</td>
+																				<td align="center"><a id="DirectLink_0_2" title="View Tender Information" href="/epublish/app?component=%24DirectLink_0&amp;page=FrontEndAdvancedSearchResult&amp;service=direct&amp;session=T&amp;sp=SENWRK1JUtah9tQxJo934DQ%3D%3D">[RFP For Engagement Of Training Agency(IES) For Subscriber Awareness, Education And Training For Stakeholders On Nps Sanchay In Agri Segment Regulated By The Pfrda]</a>
+																				[PFRDA/AGRI/2026/2][2026_PFRDA_846888_1]
+																				</td>
+																				<td align="center">
+																					Pension Fund Regulatory and Development Authority||Information Technology
+																				</td>
+																				
+																			
+	</tr>
+
+	<tr class="even" id="informal_3">
+		
+																				<td align="center">5.</td>        																													
+																				<td align="center">31-Jul-2026 03:30 PM</td>
+																				<td align="center">20-Aug-2026 03:30 PM</td>
+																				<td align="center">20-Aug-2026 04:00 PM</td>
+																				<td align="center"><a id="DirectLink_0_3" title="View Tender Information" href="/epublish/app?component=%24DirectLink_0&amp;page=FrontEndAdvancedSearchResult&amp;service=direct&amp;session=T&amp;sp=SVbRwy1SfOjgbIZctZSyQaQ%3D%3D">[Selection of System Integrator for the Supply Installation, Commissioning and Training of 60 Science Centres, Science Kits and Robotics/AI/Coding Training in the schools of Jammu and Kashmir]</a>
+																				[EdCIL/DES/SC/SK/RACT/2026/002][2026_EDCIL_846809_1]
+																				</td>
+																				<td align="center">
+																					Educational Consultants India Limited
+																				</td>
+																				
+																			
+	</tr>
+
+	<tr class="odd" id="informal_4">
+		
+																				<td align="center">6.</td>        																													
+																				<td align="center">18-Jun-2026 12:00 PM</td>
+																				<td align="center">21-Aug-2026 12:00 PM</td>
+																				<td align="center">21-Aug-2026 12:05 PM</td>
+																				<td align="center"><a id="DirectLink_0_4" title="View Tender Information" href="/epublish/app?component=%24DirectLink_0&amp;page=FrontEndAdvancedSearchResult&amp;service=direct&amp;session=T&amp;sp=SzNGeUCn%2BunsI1P4atAhSPw%3D%3D">[Supply, Installation, Commissioning, Training and Integration of 360 Degree Horizontal Field of View (HFOV) Full Mission Bridge Simulator with 05 years  Comprehensive Annual Maintenance Contract at Deendayal Port, Kandla. ]</a>
+																				[DC-02/2026][2026_KPT_842058_1]
+																				</td>
+																				<td align="center">
+																					Kandla Port Trust||KoPT-Marine Department
+																				</td>
+																				
+																			
+	</tr>
+
+
+	
+																			<tr>
+																				<td class="list_footer" colspan="8" align="left">&nbsp;
+																					
+																				</td>
+																			</tr>
+																		
+</tbody></table>
+
+
+																	</td>
+																</tr>
+																
+																
+															</tbody></table>
+														</td>
+													</tr>
+												</tbody>
+											
+										</table>
+										<!-- END: interface_elements -->
+									</td>
+								</tr>
+							</tbody></table>
+							<!-- End : Interface -->
+						</td>
+					</tr>
+				<!-- END: Page Links -->
+				</tbody></table>
+			</td>
+		</tr>
+	</tbody></table>	
+
+							<!-- Page content ends here -->	
+							</td>				
+						</tr>
+					</tbody></table>
+				</td>
+			</tr>
+			<tr>
+				<td valign="bottom" height="40">
+					<table width="100%" cellspacing="0" cellpadding="0">
+	 <tbody><tr style="background-color:#E8E8E8;"> 
+	 <td height="25" class="text2" align="center"><b>Visitor No:1446827</b></td>
+		
+	  </tr>
+	 <tr style="background-color:#E8E8E8;"> 
+	
+		<td height="25" class="text2" align="center">Contents owned and maintained by concerned Departments in coordination with Finance Department and Information Technology Department, Government of India		  
+		 </td>
+	  </tr>
+	  <tr valign="top" style="background-color:#D07141;"> 
+		<td>
+			<table width="100%" height="22" border="0" cellpadding="1" cellspacing="1">
+
+				
+				<tbody><tr class="footer">
+					<td width="40%" valign="top" align="left">Designed, Developed and Hosted by<br>  <a href="http://www.nic.in" target="_blank" class="footerlink">National Informatics Centre</a></td>
+					<td width="40%" align="left">
+						 Version : 1.09.21 30-Apr-2024<br>
+						(c) 2017 Tenders NIC, All rights reserved.<br>Site best viewed in IE 10 and above, with a screen resolution 1024 x 768.</td>					
+					<td width="20%" valign="top" align="right"><a id="PageLink_12" class="footerlink" href="/epublish/app?page=Disclaimer&amp;service=page">Portal policies</a></td>
+				</tr>
+			</tbody></table>
+		</td>
+	  </tr>
+</tbody></table>
+				</td>
+			</tr>
+		</tbody></table>
+	</div>
+<script type="text/javascript"><!--
+tapestry.addOnLoad(function(e) {
+dojo.require("tapestry.form");tapestry.form.registerForm("AdvancedSearch");});
+// --></script>
+
+
+</body></html>
